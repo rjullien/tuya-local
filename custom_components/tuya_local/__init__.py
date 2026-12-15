@@ -8,6 +8,7 @@ https://github.com/codetheweb/tuyapi/issues/31.
 """
 
 import logging
+from errno import ENOENT
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST
@@ -86,11 +87,10 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             device = await async_setup_device(hass, config)
             config[CONF_TYPE] = await device.async_inferred_type()
             if config[CONF_TYPE] is None:
-                _LOGGER.error(
-                    "Unable to determine type for device %s",
-                    config[CONF_DEVICE_ID],
+                raise KeyError(
+                    f"Unable to determine type for device {config[CONF_DEVICE_ID]}"
                 )
-                return False
+
         hass.config_entries.async_update_entry(
             entry,
             data={
@@ -112,11 +112,10 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             device = await async_setup_device(hass, config)
             config[CONF_TYPE] = await device.async_inferred_type()
             if config[CONF_TYPE] is None:
-                _LOGGER.error(
-                    "Unable to determine type for device %s",
-                    config[CONF_DEVICE_ID],
+                raise KeyError(
+                    f"Unable to determine type for device {config[CONF_DEVICE_ID]}"
                 )
-                return False
+
         opts.pop(CONF_TYPE, None)
         hass.config_entries.async_update_entry(
             entry,
@@ -165,8 +164,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(NOT_FOUND, entry.data[CONF_TYPE])
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id(entity_entry):
@@ -249,11 +247,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id12(entity_entry):
@@ -296,11 +290,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13(entity_entry):
@@ -356,11 +346,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_2(entity_entry):
@@ -404,11 +390,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_3(entity_entry):
@@ -471,11 +453,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_5(entity_entry):
@@ -501,11 +479,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_6(entity_entry):
@@ -542,11 +516,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_7(entity_entry):
@@ -569,11 +539,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_8(entity_entry):
@@ -620,11 +586,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_9(entity_entry):
@@ -647,11 +609,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_10(entity_entry):
@@ -708,11 +666,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_13(entity_entry):
@@ -739,11 +693,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_15(entity_entry):
@@ -785,11 +735,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_16(entity_entry):
@@ -816,11 +762,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_17(entity_entry):
@@ -850,11 +792,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_18(entity_entry):
@@ -878,11 +816,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_19(entity_entry):
@@ -912,11 +846,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_20(entity_entry):
@@ -944,11 +874,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_21(entity_entry):
@@ -1004,11 +930,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_23(entity_entry):
@@ -1037,11 +959,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_24(entity_entry):
@@ -1067,11 +985,7 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
             entry.data[CONF_TYPE],
         )
         if conf_file is None:
-            _LOGGER.error(
-                NOT_FOUND,
-                entry.data[CONF_TYPE],
-            )
-            return False
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
 
         @callback
         def update_unique_id13_25(entity_entry):
@@ -1085,6 +999,30 @@ async def async_migrate_entry(hass, entry: ConfigEntry):
 
         await async_migrate_entries(hass, entry.entry_id, update_unique_id13_25)
         hass.config_entries.async_update_entry(entry, minor_version=25)
+
+    if entry.version == 13 and entry.minor_version < 26:
+        # Migrate unique ids of existing entities to new id taking into
+        # account translation_key, and standardising naming
+        device_id = get_device_unique_id(entry)
+        conf_file = await hass.async_add_executor_job(
+            get_config,
+            entry.data[CONF_TYPE],
+        )
+        if conf_file is None:
+            raise FileNotFoundError(ENOENT, NOT_FOUND, entry.data[CONF_TYPE])
+
+        @callback
+        def update_unique_id13_26(entity_entry):
+            """Update the unique id of an entity entry."""
+            # Standardistion of entity naming to use translation_key
+            replacements = {
+                "climate": "climate_fireplace",
+                "climate_heater": "climate_fireplace",
+            }
+            return replace_unique_ids(entity_entry, device_id, conf_file, replacements)
+
+        await async_migrate_entries(hass, entry.entry_id, update_unique_id13_26)
+        hass.config_entries.async_update_entry(entry, minor_version=26)
 
     return True
 
