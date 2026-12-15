@@ -151,6 +151,8 @@ class TuyaLocalDevice(object):
                             "tuyadevice": self._api,
                             "tuyadevicelock": self._api_lock,
                         }
+        except asyncio.CancelledError:
+            raise
         except BaseException as e:
             _LOGGER.error(
                 "%s: %s while initialising device %s",
@@ -323,6 +325,8 @@ class TuyaLocalDevice(object):
                         # let entities trigger off poll contents directly
                         try:
                             entity.on_receive(poll, full_poll)
+                        except asyncio.CancelledError:
+                            raise
                         except BaseException as e:
                             # Don't let exceptions thrown by the entities interrupt the communication loop
                             # Just log them and move on.
@@ -347,6 +351,8 @@ class TuyaLocalDevice(object):
                     )
             _LOGGER.warning("%s receive loop has terminated", self.name)
 
+        except asyncio.CancelledError:
+            raise
         except BaseException as t:
             _LOGGER.exception(
                 "%s receive loop terminated by exception %s", self.name, t
@@ -483,6 +489,8 @@ class TuyaLocalDevice(object):
                 persist = False
                 _LOGGER.debug("%s receive loop interrupted", self.name)
                 await self._async_set_socket_persistent(False, shared=False)
+                raise
+            except asyncio.CancelledError:
                 raise
             except BaseException as t:
                 _LOGGER.exception(
@@ -736,6 +744,8 @@ class TuyaLocalDevice(object):
                     self._api_protocol_working = True
                     self._api_working_protocol_failures = 0
                     return retval
+            except asyncio.CancelledError:
+                raise
             except BaseException as e:
                 _LOGGER.debug(
                     "Retrying after exception %s %s (%d/%d)",
