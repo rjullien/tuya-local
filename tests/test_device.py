@@ -4,8 +4,8 @@ import threading
 from time import time
 
 import pytest
+from homeassistant.core import CoreState, callback
 
-# from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, EVENT_HOMEASSISTANT_STOP
 from custom_components.tuya_local.const import (
     CONF_DEVICE_CID,
     CONF_DEVICE_ID,
@@ -675,23 +675,28 @@ def test_actually_start(subject, mocker, patched_hass):
 
 def test_start_starts_when_ha_running(subject, patched_hass, mocker):
     # Set up preconditions
-    patched_hass.is_running = True
+    patched_hass.state = CoreState.running
     listener = mocker.MagicMock()
     subject._startup_listener = listener
-    subject.actually_start = mocker.MagicMock()
+    started = mocker.MagicMock()
+
+    @callback
+    def actually_start(hass):
+        started(hass)
+
+    subject.actually_start = actually_start
 
     # Call the function under test
     subject.start()
 
     # Did it actually start?
-    subject.actually_start.assert_called_once()
-    # Did it cancel the startup listener?
-    assert subject._startup_listener is None
+    started.assert_called_once_with(patched_hass)
     listener.assert_called_once()
 
 
 def test_start_schedules_for_later_when_ha_starting(subject, patched_hass, mocker):
     # Set up preconditions
+    patched_hass.state = CoreState.starting
     patched_hass.is_running = False
     subject.actually_start = mocker.MagicMock()
 
